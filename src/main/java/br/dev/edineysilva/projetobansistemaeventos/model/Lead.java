@@ -14,15 +14,22 @@ import java.util.Objects;
 @ToString
 @RequiredArgsConstructor
 @AllArgsConstructor
-@NoArgsConstructor
 public class Lead {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "participante_id")
     private Participante participante;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "expositor_id")
     private Expositor expositor;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "evento_id")
+    private Evento evento;
 
     @Override
     public final boolean equals(Object o) {

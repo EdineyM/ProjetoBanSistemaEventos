@@ -1,6 +1,8 @@
 package br.dev.edineysilva.projetobansistemaeventos.service;
 
+import br.dev.edineysilva.projetobansistemaeventos.model.Agenda;
 import br.dev.edineysilva.projetobansistemaeventos.model.Evento;
+import br.dev.edineysilva.projetobansistemaeventos.repository.IAgendaRepository;
 import br.dev.edineysilva.projetobansistemaeventos.repository.IEventoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -12,6 +14,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class EventoService {
     private final IEventoRepository eventoRepository;
+    private final AgendaService agendaService;
 
     public List<Evento> findAll() {
         return eventoRepository.getAll();
@@ -19,11 +22,12 @@ public class EventoService {
 
     public Evento findById(Long id) {
         return eventoRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Evento not found"));;
+                .orElseThrow(() -> new RuntimeException("Evento not found"));
     }
 
     @Transactional
     public void createEvento(Evento evento) {
+        evento.setAgenda(agendaService.createAgenda(evento.getAgenda()));
         eventoRepository.save(evento);
     }
 
@@ -34,7 +38,7 @@ public class EventoService {
 
         EventoExisting.builder()
                 .nome(evento.getNome())
-                .data(evento.getData())
+                .agenda(evento.getAgenda())
                 .local(evento.getLocal())
                 .descricao(evento.getDescricao())
                 .organizador(evento.getOrganizador())

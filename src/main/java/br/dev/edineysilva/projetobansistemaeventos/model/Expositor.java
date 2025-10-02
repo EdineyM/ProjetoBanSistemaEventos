@@ -15,7 +15,6 @@ import java.util.Objects;
 @ToString
 @RequiredArgsConstructor
 @AllArgsConstructor
-@NoArgsConstructor
 public class Expositor implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -32,8 +31,12 @@ public class Expositor implements Serializable {
 
     private String descricao;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "evento_id")
     private Evento evento;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "qr_code_id")
     private QrCode qrCode;
 
     @Override

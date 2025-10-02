@@ -23,6 +23,15 @@ public class LeadController {
         }
     }
 
+    @GetMapping("/expositor/{id}")
+    public ResponseEntity<List<Lead>> getLeadsByExpositor(@PathVariable Long id) {
+        try {
+            return ResponseEntity.ok(leadService.findByExpositor(id));
+        } catch (Exception e) {
+            return ResponseEntity.status(500).build();
+        }
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<Lead> getEventoById(@PathVariable Long id) {
         try {
@@ -33,7 +42,7 @@ public class LeadController {
     }
 
     @PostMapping()
-    public ResponseEntity<Void> createEvento(@RequestBody Lead lead) {
+    public ResponseEntity<Void> createLead(@RequestBody Lead lead) {
         try {
             leadService.createLead(lead);
             return ResponseEntity.ok().build();

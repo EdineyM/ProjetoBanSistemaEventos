@@ -15,23 +15,24 @@ import java.util.Objects;
 @ToString
 @RequiredArgsConstructor
 @AllArgsConstructor
-@NoArgsConstructor
 public class Agenda implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @Column(nullable = false)
     private String titulo;
 
-    @Column(nullable = false)
     private String descricao;
 
     @Column(nullable = false)
     private String dataHora;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "evento_id")
     private Evento evento;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "palestrante_id")
     private Palestrante palestrante;
 
     @Override

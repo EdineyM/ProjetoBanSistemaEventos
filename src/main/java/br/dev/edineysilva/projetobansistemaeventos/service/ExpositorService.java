@@ -1,6 +1,8 @@
 package br.dev.edineysilva.projetobansistemaeventos.service;
 
+import br.dev.edineysilva.projetobansistemaeventos.model.Evento;
 import br.dev.edineysilva.projetobansistemaeventos.model.Expositor;
+import br.dev.edineysilva.projetobansistemaeventos.model.QrCode;
 import br.dev.edineysilva.projetobansistemaeventos.repository.IExpositorRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -12,6 +14,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ExpositorService {
     private final IExpositorRepository expositorRepository;
+    private final EventoService eventoService;
+    private final QrCodeService qrCodeService;
 
     public List<Expositor> findAll() {
         return expositorRepository.findAll();
@@ -24,6 +28,13 @@ public class ExpositorService {
 
     @Transactional
     public void createExpositor(Expositor expositor) {
+        Evento evento = eventoService.findById(expositor.getEvento().getId());
+        QrCode qrCode = QrCode.builder()
+                .codigo(qrCodeService.createQrCode())
+                .build();
+
+        qrCode = qrCodeService.createQrCode(qrCode);
+        expositor.setQrCode(qrCode);
         expositorRepository.save(expositor);
     }
 

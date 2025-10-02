@@ -15,7 +15,6 @@ import java.util.Objects;
 @ToString
 @RequiredArgsConstructor
 @AllArgsConstructor
-@NoArgsConstructor
 public class Participante implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -29,8 +28,12 @@ public class Participante implements Serializable {
 
     private String telefone;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "evento_id")
     private Evento evento;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "qr_code_id")
     private QrCode qrCode;
 
     @Override

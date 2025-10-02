@@ -1,6 +1,8 @@
 package br.dev.edineysilva.projetobansistemaeventos.service;
 
+import br.dev.edineysilva.projetobansistemaeventos.model.Evento;
 import br.dev.edineysilva.projetobansistemaeventos.model.Participante;
+import br.dev.edineysilva.projetobansistemaeventos.model.QrCode;
 import br.dev.edineysilva.projetobansistemaeventos.repository.IParticipanteRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -11,6 +13,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ParticipanteService {
     private final IParticipanteRepository participanteRepository;
+    private final EventoService eventoService;
+    private final QrCodeService qrCodeService;
 
     public List<Participante> findAll() {
         return participanteRepository.findAll();
@@ -22,6 +26,13 @@ public class ParticipanteService {
     }
 
     public void createParticipante(Participante participante) {
+        Evento evento = eventoService.findById(participante.getEvento().getId());
+        QrCode qrCode = QrCode.builder()
+                .codigo(qrCodeService.createQrCode())
+                .build();
+
+        qrCode = qrCodeService.createQrCode(qrCode);
+        participante.setQrCode(qrCode);
         participanteRepository.save(participante);
     }
 

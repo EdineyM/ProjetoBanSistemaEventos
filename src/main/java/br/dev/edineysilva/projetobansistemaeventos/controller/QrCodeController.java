@@ -1,10 +1,13 @@
 package br.dev.edineysilva.projetobansistemaeventos.controller;
 
+import br.dev.edineysilva.projetobansistemaeventos.model.Participante;
 import br.dev.edineysilva.projetobansistemaeventos.model.QrCode;
 import br.dev.edineysilva.projetobansistemaeventos.service.QrCodeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
@@ -13,9 +16,9 @@ public class QrCodeController {
     private final QrCodeService qrCodeService;
 
     @GetMapping("/all")
-    public ResponseEntity<QrCode> getAllEventos() {
+    public ResponseEntity<List<QrCode>> getAllEventos() {
         try {
-            return ResponseEntity.ok(new QrCode());
+            return ResponseEntity.ok(qrCodeService.findAll());
         } catch (Exception e) {
             return ResponseEntity.status(500).build();
         }
@@ -24,25 +27,7 @@ public class QrCodeController {
     @GetMapping("/{id}")
     public ResponseEntity<QrCode> getEventoById(@PathVariable Long id) {
         try {
-            return ResponseEntity.ok(new QrCode());
-        } catch (Exception e) {
-            return ResponseEntity.status(500).build();
-        }
-    }
-
-    @PostMapping()
-    public ResponseEntity<QrCode> createEvento(@RequestBody QrCode evento) {
-        try {
-            return ResponseEntity.ok(new QrCode());
-        } catch (Exception e) {
-            return ResponseEntity.status(500).build();
-        }
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<QrCode> updateEvento(@PathVariable Long id, @RequestBody QrCode evento) {
-        try {
-            return ResponseEntity.ok(new QrCode());
+            return ResponseEntity.ok(qrCodeService.findById(id));
         } catch (Exception e) {
             return ResponseEntity.status(500).build();
         }

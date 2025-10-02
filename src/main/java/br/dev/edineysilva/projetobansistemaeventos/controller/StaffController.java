@@ -7,6 +7,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/staffs")
@@ -14,9 +16,9 @@ public class StaffController {
     private final StaffService staffService;
 
     @GetMapping("/all")
-    public ResponseEntity<Staff> getAllEventos() {
+    public ResponseEntity<List<Staff>> getAllEventos() {
         try {
-            return ResponseEntity.ok(new Staff());
+            return ResponseEntity.ok(staffService.findAll());
         } catch (Exception e) {
             return ResponseEntity.status(500).build();
         }
@@ -25,25 +27,27 @@ public class StaffController {
     @GetMapping("/{id}")
     public ResponseEntity<Staff> getEventoById(@PathVariable Long id) {
         try {
-            return ResponseEntity.ok(new Staff());
+            return ResponseEntity.ok(staffService.findById(id));
         } catch (Exception e) {
             return ResponseEntity.status(500).build();
         }
     }
 
     @PostMapping()
-    public ResponseEntity<Staff> createEvento(@RequestBody Staff evento) {
+    public ResponseEntity<Staff> createEvento(@RequestBody Staff staff) {
         try {
-            return ResponseEntity.ok(new Staff());
+            staffService.createStaff(staff);
+            return ResponseEntity.ok().build();
         } catch (Exception e) {
             return ResponseEntity.status(500).build();
         }
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Staff> updateEvento(@PathVariable Long id, @RequestBody Staff evento) {
+    public ResponseEntity<Staff> updateEvento(@PathVariable Long id, @RequestBody Staff staff) {
         try {
-            return ResponseEntity.ok(new Staff());
+            staffService.updateStaff(id, staff);
+            return ResponseEntity.ok().build();
         } catch (Exception e) {
             return ResponseEntity.status(500).build();
         }

@@ -15,7 +15,6 @@ import java.util.Objects;
 @ToString
 @RequiredArgsConstructor
 @AllArgsConstructor
-@NoArgsConstructor
 public class Evento implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -24,8 +23,9 @@ public class Evento implements Serializable {
     @Column(nullable = false)
     private String nome;
 
-    @Column(nullable = false)
-    private String data;
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "agenda_id")
+    private Agenda agenda;
 
     @Column(nullable = false)
     private String local;

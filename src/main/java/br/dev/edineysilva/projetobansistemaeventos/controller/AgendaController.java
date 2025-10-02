@@ -31,33 +31,5 @@ public class AgendaController {
             return ResponseEntity.status(500).build();
         }
     }
-
-    @PostMapping()
-    public ResponseEntity<Agenda> createAgenda(@RequestBody Agenda agenda) {
-        try {
-            return ResponseEntity.ok(agendaService.createAgenda(agenda));
-        } catch (Exception e) {
-            return ResponseEntity.status(500).build();
-        }
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<Agenda> updateAgenda(@PathVariable Long id, @RequestBody Agenda agenda) {
-        try {
-            return ResponseEntity.ok(agendaService.updateAgenda(id, agenda));
-        } catch (Exception e) {
-            return ResponseEntity.status(500).build();
-        }
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteAgenda(@PathVariable Long id) {
-        try {
-            agendaService.deleteAgenda(id);
-            return ResponseEntity.noContent().build();
-        } catch (Exception e) {
-            return ResponseEntity.status(500).build();
-        }
-    }
 }
 
