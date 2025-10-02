@@ -1,0 +1,12 @@
+package br.dev.edineysilva.projetobansistemaeventos.repository;
+
+import br.dev.edineysilva.projetobansistemaeventos.model.Evento;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface IEventoRepository extends JpaRepository<Evento, Long> {
+    List<Evento> getAll();
+}
