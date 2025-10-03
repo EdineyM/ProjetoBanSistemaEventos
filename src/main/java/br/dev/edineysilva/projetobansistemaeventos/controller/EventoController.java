@@ -32,11 +32,10 @@ public class EventoController {
         }
     }
 
-    @PostMapping()
-    public ResponseEntity createEvento(@RequestBody Evento evento) {
+    @PostMapping("/")
+    public ResponseEntity<Evento> createEvento(@RequestBody Evento evento) {
         try {
-            eventoService.createEvento(evento);
-            return ResponseEntity.ok().build();
+            return ResponseEntity.ok(eventoService.createEvento(evento));
         } catch (Exception e) {
             return ResponseEntity.status(500).build();
         }

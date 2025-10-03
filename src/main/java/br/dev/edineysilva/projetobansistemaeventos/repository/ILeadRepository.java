@@ -8,5 +8,5 @@ import java.util.List;
 
 @Repository
 public interface ILeadRepository extends JpaRepository<Lead, Long> {
-    List<Lead> findByExpositor(Long id);
+    List<Lead> findByExpositorId(Long id);
 }

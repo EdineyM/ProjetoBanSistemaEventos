@@ -17,7 +17,7 @@ public class EventoService {
     private final AgendaService agendaService;
 
     public List<Evento> findAll() {
-        return eventoRepository.getAll();
+        return eventoRepository.findAll();
     }
 
     public Evento findById(Long id) {
@@ -26,9 +26,11 @@ public class EventoService {
     }
 
     @Transactional
-    public void createEvento(Evento evento) {
+    public Evento createEvento(Evento evento) {
+        evento = eventoRepository.save(evento);
+        evento.getAgenda().setEvento(evento);
         evento.setAgenda(agendaService.createAgenda(evento.getAgenda()));
-        eventoRepository.save(evento);
+        return eventoRepository.save(evento);
     }
 
     @Transactional

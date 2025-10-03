@@ -52,6 +52,6 @@ public class LeadService {
     }
 
     public List<Lead> findByExpositor(Long id) {
-        return leadRepository.findByExpositor(id);
+        return leadRepository.findByExpositorId(id);
     }
 }
